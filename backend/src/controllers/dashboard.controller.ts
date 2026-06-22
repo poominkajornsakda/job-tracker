@@ -1,0 +1,14 @@
+import { Response, NextFunction } from "express";
+import { dashboardService } from "../services/dashboard.service";
+import { AuthRequest } from "../middleware/auth.middleware";
+
+export const dashboardController = {
+  async getSummary(req: AuthRequest, res: Response, next: NextFunction) {
+    try {
+      const data = await dashboardService.getSummary(req.user!.userId);
+      res.status(200).json({ success: true, data });
+    } catch (err) {
+      next(err);
+    }
+  },
+};
